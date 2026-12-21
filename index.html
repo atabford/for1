@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Forex UK Trading Platform | The Bull Forex Brokers</title>
+  <style>
+    :root {
+      --bg-dark: #040914;
+      --bg-panel: #0b162c;
+      --blue-deep: #0a2558;
+      --blue-mid: #1d4ed8;
+      --blue-bright: #3b82f6;
+      --blue-sky: #60a5fa;
+      --blue-ice: #e0f2fe;
+      --blue-frost: #eff6ff;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --green: #10b981;
+      --red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glass: rgba(96, 165, 250, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= POWERFUL LOCK SCREEN ================= */
+    #lock-screen {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(29, 78, 216, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.2), transparent 45%),
+        linear-gradient(135deg, #020617 0%, #071329 50%, #0b1d40 100%);
+      overflow: hidden;
+    }
+
+    /* Background SVG trading chart grid & currency symbols */
+    .lock-bg-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    .floating-currencies {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .curr-badge {
+      position: absolute;
+      font-weight: 900;
+      color: rgba(147, 197, 253, 0.14);
+      font-family: "Courier New", monospace;
+      user-select: none;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .curr-badge.gold { color: rgba(251, 191, 36, 0.14); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    /* Live Ticker Ribbon */
+    .ticker-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(2, 6, 23, 0.85);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: tickerMove 28s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .ticker-item {
+      display: inline-block;
+      margin: 0 28px;
+      color: #e2e8f0;
+    }
+
+    .tick-up { color: #34d399; }
+    .tick-dn { color: #f87171; }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Lock Center Layout */
+    .lock-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 28px;
+      align-items: center;
+    }
+
+    .brand-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .bull-svg-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f2b63 0%, #1d4ed8 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 65%, #fcd34d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title .sub {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .hero-copy {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    /* Visual Currency Cards on Lock Screen */
+    .currency-visual-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .c-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .c-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .c-sym {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .c-sym.gold-bg {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #020617;
+    }
+
+    .c-pair { font-size: 0.85rem; font-weight: 800; color: #f8fafc; }
+    .c-rate { font-size: 1.15rem; font-weight: 800; font-family: monospace; color: #fff; }
+    .c-delta { font-size: 0.76rem; font-weight: 700; margin-top: 2px; }
+
+    /* Login Card */
+    .login-card {
+      background: rgba(7, 19, 41, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 34px 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+    }
+
+    .login-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--blue-sky);
+      margin-bottom: 7px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(2, 6, 23, 0.75);
+      color: #fff;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 60%, #0369a1 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.38);
+    }
+
+    .btn-login-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.55);
+    }
+
+    .login-err {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .security-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    /* ================= MAIN PORTAL ================= */
+    #portal-screen {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #eaf2ff 0%, #f8fbff 100%);
+      color: #0f172a;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #06132b 0%, #0d2b66 100%);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(6, 19, 43, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #133170;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-title strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: -0.2px;
+    }
+
+    .topbar-title span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    .user-pill {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #dbeafe;
+      font-weight: 700;
+    }
+
+    .btn-logout {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-logout:hover { background: #b91c1c; }
+
+    .portal-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 50px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0a2558;
+    }
+
+    .section-heading p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* 6 Separate Trading Account Windows */
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .acct-window {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #bfdbfe;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .acct-window.active-acct {
+      border: 2px solid #1d4ed8;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    }
+
+    .acct-window.active-acct:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(29, 78, 216, 0.2);
+    }
+
+    .acct-window.dormant-acct {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      opacity: 0.88;
+      cursor: default;
+      user-select: none;
+    }
+
+    .acct-win-head {
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .active-acct .acct-win-head {
+      background: linear-gradient(90deg, #0a2558 0%, #1d4ed8 100%);
+      color: #fff;
+    }
+
+    .dormant-acct .acct-win-head {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .status-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .chip-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .chip-dormant {
+      background: #cbd5e1;
+      color: #334155;
+    }
+
+    .acct-win-body {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .acct-username {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0a2558;
+      font-family: monospace;
+    }
+
+    .dormant-acct .acct-username {
+      color: #64748b;
+    }
+
+    .acct-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #475569;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .acct-win-foot {
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+      border-top: 1px solid #dbeafe;
+    }
+
+    .active-acct .acct-win-foot {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .dormant-acct .acct-win-foot {
+      background: #f1f5f9;
+      color: #64748b;
+      border-top-color: #e2e8f0;
+    }
+
+    /* ================= INDIVIDUAL ACCOUNT DASHBOARD ================= */
+    #account-dashboard-view {
+      display: none;
+    }
+
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back {
+      background: #0a2558;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-back:hover { background: #1d4ed8; }
+
+    .dash-banner {
+      background: linear-gradient(120deg, #07193a 0%, #1d4ed8 65%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(10, 37, 88, 0.22);
+    }
+
+    .dash-banner h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+    }
+
+    .dash-banner p {
+      font-size: 0.9rem;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .profit-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid var(--gold-light);
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    .profit-pill small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .profit-pill strong {
+      font-size: 1.75rem;
+      color: #4ade80;
+      font-weight: 900;
+    }
+
+    /* Tabs */
+    .dash-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #bfdbfe;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 11px 22px;
+      border-radius: 9px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #0a2558, #1d4ed8);
+      color: #fff;
+      border-color: #0a2558;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+    }
+
+    /* 12-Month Blue & White Shaded Boxes */
+    .pnl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .month-box {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Alternating Blue and White Shaded Boxes */
+    .month-box.blue-shade {
+      background: linear-gradient(145deg, #0a2558 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: #1e40af;
+    }
+
+    .month-box.white-shade {
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      color: #0a2558;
+      border-color: #93c5fd;
+    }
+
+    .month-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+
+    .month-pair {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    .month-amount {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-top: 4px;
+      font-family: monospace;
+    }
+
+    .blue-shade .month-amount.pos { color: #6ee7b7; }
+    .blue-shade .month-amount.neg { color: #fca5a5; }
+    .white-shade .month-amount.pos { color: #047857; }
+    .white-shade .month-amount.neg { color: #b91c1c; }
+
+    .month-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .pnl-total-bar {
+      margin-top: 18px;
+      background: linear-gradient(90deg, #0a2558 0%, #1e40af 100%);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      font-weight: 800;
+      border-left: 6px solid var(--gold);
+    }
+
+    .pnl-total-bar strong {
+      font-size: 1.45rem;
+      color: #4ade80;
+    }
+
+    /* Beneficiary Form */
+    .beneficiary-card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 14px;
+      padding: 26px;
+      max-width: 680px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .beneficiary-card h3 {
+      font-size: 1.25rem;
+      color: #0a2558;
+      margin-bottom: 6px;
+    }
+
+    .beneficiary-card p {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0a2558;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      color: #0f172a;
+      background: #f8fbff;
+      outline: none;
+    }
+
+    .form-field input:focus {
+      border-color: #1d4ed8;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .btn-save-ben {
+      margin-top: 18px;
+      background: linear-gradient(90deg, #0a2558, #1d4ed8);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-save-ben:hover { opacity: 0.94; }
+
+    .ben-success {
+      display: none;
+      margin-top: 16px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .lock-main { grid-template-columns: 1fr; }
+      .accounts-grid { grid-template-columns: repeat(2, 1fr); }
+      .pnl-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .accounts-grid { grid-template-columns: 1fr; }
+      .pnl-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .currency-visual-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= POWERFUL LOCK SCREEN ================= -->
+  <section id="lock-screen">
+    <!-- Floating Currency Background Watermarks -->
+    <div class="floating-currencies">
+      <div class="curr-badge" style="top:12%; left:5%; font-size:7rem;">$</div>
+      <div class="curr-badge gold" style="top:20%; right:12%; font-size:6.5rem;">£</div>
+      <div class="curr-badge" style="bottom:14%; left:18%; font-size:7.5rem;">¥</div>
+      <div class="curr-badge gold" style="bottom:22%; right:6%; font-size:6rem;">€</div>
+      <div class="curr-badge" style="top:55%; left:44%; font-size:5.5rem;">$</div>
+    </div>
+
+    <!-- Candlestick Chart SVG Background -->
+    <svg class="lock-bg-art" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M0 720 L120 680 L240 700 L360 580 L480 610 L600 470 L720 510 L840 360 L960 400 L1080 280 L1200 310 L1320 190 L1440 150 L1440 900 L0 900 Z" fill="url(#chartGrad)"/>
+      <path d="M0 720 L120 680 L240 700 L360 580 L480 610 L600 470 L720 510 L840 360 L960 400 L1080 280 L1200 310 L1320 190 L1440 150" fill="none" stroke="#60a5fa" stroke-width="3"/>
+      <g stroke="#fbbf24" stroke-width="2">
+        <line x1="180" y1="620" x2="180" y2="730"/><rect x="172" y="645" width="16" height="55" fill="#10b981" stroke="none"/>
+        <line x1="360" y1="530" x2="360" y2="660"/><rect x="352" y="555" width="16" height="70" fill="#10b981" stroke="none"/>
+        <line x1="540" y1="490" x2="540" y2="620"/><rect x="532" y="520" width="16" height="60" fill="#ef4444" stroke="none"/>
+        <line x1="720" y1="420" x2="720" y2="560"/><rect x="712" y="450" width="16" height="65" fill="#10b981" stroke="none"/>
+        <line x1="900" y1="320" x2="900" y2="460"/><rect x="892" y="345" width="16" height="75" fill="#10b981" stroke="none"/>
+        <line x1="1080" y1="240" x2="1080" y2="390"/><rect x="1072" y="270" width="16" height="80" fill="#ef4444" stroke="none"/>
+        <line x1="1260" y1="170" x2="1260" y2="300"/><rect x="1252" y="195" width="16" height="70" fill="#10b981" stroke="none"/>
+      </g>
+      <defs>
+        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Live Market Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-track">
+        <span class="ticker-item">GBP/USD <strong class="tick-up">1.2748 ▲ +0.42%</strong></span>
+        <span class="ticker-item">USD/JPY <strong class="tick-dn">154.32 ▼ -0.18%</strong></span>
+        <span class="ticker-item">EUR/USD <strong class="tick-up">1.0894 ▲ +0.29%</strong></span>
+        <span class="ticker-item">GBP/JPY <strong class="tick-up">196.71 ▲ +0.55%</strong></span>
+        <span class="ticker-item">USD/CHF <strong class="tick-dn">0.8812 ▼ -0.11%</strong></span>
+        <span class="ticker-item">XAU/USD <strong class="tick-up">2,642.50 ▲ +0.74%</strong></span>
+        <span class="ticker-item">GBP/USD <strong class="tick-up">1.2748 ▲ +0.42%</strong></span>
+        <span class="ticker-item">USD/JPY <strong class="tick-dn">154.32 ▼ -0.18%</strong></span>
+        <span class="ticker-item">EUR/USD <strong class="tick-up">1.0894 ▲ +0.29%</strong></span>
+        <span class="ticker-item">GBP/JPY <strong class="tick-up">196.71 ▲ +0.55%</strong></span>
+      </div>
+    </div>
+
+    <!-- Main Lock Screen Content -->
+    <div class="lock-main">
+      <div class="brand-hero">
+        <div class="brand-logo-wrap">
+          <div class="bull-svg-box" title="The Bull Forex Brokers Logo">
+            <!-- Custom Forex Bull SVG Logo -->
+            <svg viewBox="0 0 100 100" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 32 C10 18, 22 8, 36 22 C44 20, 56 20, 64 22 C78 8, 90 18, 82 32 C76 36, 72 34, 68 38 L72 56 L58 76 L50 84 L42 76 L28 56 L32 38 C28 34, 24 36, 18 32 Z" fill="url(#bullGold)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M37 46 L45 49" stroke="#071329" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M63 46 L55 49" stroke="#071329" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="44" cy="68" r="2.8" fill="#071329"/>
+              <circle cx="56" cy="68" r="2.8" fill="#071329"/>
+              <path d="M40 72 C40 82, 60 82, 60 72" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <defs>
+                <linearGradient id="bullGold" x1="15" y1="15" x2="85" y2="85">
+                  <stop offset="0%" stop-color="#fde68a"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-title">
+            <h1>Delta Forex UK<br>Trading Platform</h1>
+            <div class="sub">The Bull Forex Brokers</div>
+          </div>
+        </div>
+
+        <p class="hero-copy">
+          Institutional-grade multi-account FX execution across GBP, USD, JPY, and EUR liquidity pools. Encrypted lock-screen gateway for authorized Delta Forex UK account holders.
+        </p>
+
+        <div class="currency-visual-strip">
+          <div class="c-card">
+            <div class="c-card-top">
+              <div class="c-sym">£</div>
+              <span class="c-pair">GBP / USD</span>
+            </div>
+            <div class="c-rate">1.2748</div>
+            <div class="c-delta tick-up">▲ +0.42% BULLISH</div>
+          </div>
+          <div class="c-card">
+            <div class="c-card-top">
+              <div class="c-sym gold-bg">$</div>
+              <span class="c-pair">USD / JPY</span>
+            </div>
+            <div class="c-rate">154.32</div>
+            <div class="c-delta tick-dn">▼ -0.18% ACTIVE</div>
+          </div>
+          <div class="c-card">
+            <div class="c-card-top">
+              <div class="c-sym">¥</div>
+              <span class="c-pair">GBP / JPY</span>
+            </div>
+            <div class="c-rate">196.71</div>
+            <div class="c-delta tick-up">▲ +0.55% STRONG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secure Login Card -->
+      <div class="login-card">
+        <h2>Secure Terminal Lock</h2>
+        <p>Enter your master credentials to unlock the 6-account trading hub.</p>
+        <div id="login-error" class="login-err">Access denied. Invalid username or password.</div>
+        <form id="login-form">
+          <div class="input-group">
+            <label for="username-input">Master Username</label>
+            <input type="text" id="username-input" placeholder="Enter username" autocapitalize="none" required />
+          </div>
+          <div class="input-group">
+            <label for="password-input">Master Password</label>
+            <input type="password" id="password-input" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn-login-submit">UNLOCK TRADING PLATFORM</button>
+        </form>
+        <div class="security-foot">
+          <span>256-Bit SSL Encrypted</span>
+          <span>London FX Liquidity Hub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTHENTICATED PORTAL ================= -->
+  <section id="portal-screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">
+          <svg viewBox="0 0 100 100" width="30" height="30" fill="none">
+            <path d="M18 32 C10 18, 22 8, 36 22 C44 20, 56 20, 64 22 C78 8, 90 18, 82 32 C76 36, 72 34, 68 38 L72 56 L58 76 L50 84 L42 76 L28 56 L32 38 C28 34, 24 36, 18 32 Z" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="topbar-title">
+          <strong>Delta Forex UK Trading Platform</strong>
+          <span>The Bull Forex Brokers</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-pill">Master: smith001</span>
+        <button type="button" class="btn-logout" id="btn-logout">LOGOUT</button>
+      </div>
+    </header>
+
+    <main class="portal-container">
+      <!-- VIEW 1: 6 SEPARATE TRADING ACCOUNT WINDOWS -->
+      <div id="accounts-hub-view">
+        <div class="section-heading">
+          <div>
+            <h2>Trading Accounts Hub (6 Accounts)</h2>
+            <p>Select an active account window (<strong>RanjitXX</strong> or <strong>RanjitCD</strong>) to open its 12-month GBP/USD dashboard and beneficiary settings. Dormant accounts remain static.</p>
+          </div>
+        </div>
+
+        <div class="accounts-grid">
+          <!-- ACTIVE 1: RanjitXX -->
+          <div class="acct-window active-acct" data-account="RanjitXX">
+            <div class="acct-win-head">
+              <span>Trading Window #01</span>
+              <span class="status-chip chip-active">Active</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">RanjitXX</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>GBP / USD</strong></div>
+              <div class="acct-meta-row"><span>Account Period</span><strong>21/11/2023 – 20/11/2026</strong></div>
+              <div class="acct-meta-row"><span>Total Net Profit</span><strong style="color:#047857;">+$760.00 USD</strong></div>
+            </div>
+            <div class="acct-win-foot">CLICK TO OPEN DASHBOARD &rarr;</div>
+          </div>
+
+          <!-- ACTIVE 2: RanjitCD -->
+          <div class="acct-window active-acct" data-account="RanjitCD">
+            <div class="acct-win-head">
+              <span>Trading Window #02</span>
+              <span class="status-chip chip-active">Active</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">RanjitCD</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>GBP / USD</strong></div>
+              <div class="acct-meta-row"><span>Account Period</span><strong>18/04/2024 – 20/11/2026</strong></div>
+              <div class="acct-meta-row"><span>Total Net Profit</span><strong style="color:#047857;">+$950.00 USD</strong></div>
+            </div>
+            <div class="acct-win-foot">CLICK TO OPEN DASHBOARD &rarr;</div>
+          </div>
+
+          <!-- DORMANT 3 -->
+          <div class="acct-window dormant-acct">
+            <div class="acct-win-head">
+              <span>Trading Window #03</span>
+              <span class="status-chip chip-dormant">Dormant</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">BullTraderUK03</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>USD / JPY</strong></div>
+              <div class="acct-meta-row"><span>Account Mode</span><strong>Read-Only Static</strong></div>
+              <div class="acct-meta-row"><span>Status</span><strong>Dormant</strong></div>
+            </div>
+            <div class="acct-win-foot">DORMANT &bull; STATIC WINDOW</div>
+          </div>
+
+          <!-- DORMANT 4 -->
+          <div class="acct-window dormant-acct">
+            <div class="acct-win-head">
+              <span>Trading Window #04</span>
+              <span class="status-chip chip-dormant">Dormant</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">DeltaPrimeFX04</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>EUR / GBP</strong></div>
+              <div class="acct-meta-row"><span>Account Mode</span><strong>Read-Only Static</strong></div>
+              <div class="acct-meta-row"><span>Status</span><strong>Dormant</strong></div>
+            </div>
+            <div class="acct-win-foot">DORMANT &bull; STATIC WINDOW</div>
+          </div>
+
+          <!-- DORMANT 5 -->
+          <div class="acct-window dormant-acct">
+            <div class="acct-win-head">
+              <span>Trading Window #05</span>
+              <span class="status-chip chip-dormant">Dormant</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">SterlingVault05</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>GBP / JPY</strong></div>
+              <div class="acct-meta-row"><span>Account Mode</span><strong>Read-Only Static</strong></div>
+              <div class="acct-meta-row"><span>Status</span><strong>Dormant</strong></div>
+            </div>
+            <div class="acct-win-foot">DORMANT &bull; STATIC WINDOW</div>
+          </div>
+
+          <!-- DORMANT 6 -->
+          <div class="acct-window dormant-acct">
+            <div class="acct-win-head">
+              <span>Trading Window #06</span>
+              <span class="status-chip chip-dormant">Dormant</span>
+            </div>
+            <div class="acct-win-body">
+              <div class="acct-username">ThamesFXDesk06</div>
+              <div class="acct-meta-row"><span>Currency Pair</span><strong>EUR / USD</strong></div>
+              <div class="acct-meta-row"><span>Account Mode</span><strong>Read-Only Static</strong></div>
+              <div class="acct-meta-row"><span>Status</span><strong>Dormant</strong></div>
+            </div>
+            <div class="acct-win-foot">DORMANT &bull; STATIC WINDOW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ACTIVE ACCOUNT DASHBOARD -->
+      <div id="account-dashboard-view">
+        <div class="back-bar">
+          <button type="button" class="btn-back" id="btn-back-hub">&larr; Back to All 6 Trading Accounts</button>
+          <span style="font-size:0.84rem; color:#475569; font-weight:700;">Delta Forex UK &bull; GBP/USD Trading Statement</span>
+        </div>
+
+        <div class="dash-banner">
+          <div>
+            <h2 id="dash-acct-name">RanjitXX</h2>
+            <p id="dash-acct-period">GBP/USD Trading History &bull; 21/11/2023 to 20/11/2026</p>
+          </div>
+          <div class="profit-pill">
+            <small>Total 12-Month Net Profit</small>
+            <strong id="dash-total-profit">+$760.00 USD</strong>
+          </div>
+        </div>
+
+        <div class="dash-tabs">
+          <button type="button" class="tab-btn active" id="tab-pnl">12-Month Profit &amp; Loss</button>
+          <button type="button" class="tab-btn" id="tab-ben">Add Beneficiary Account</button>
+        </div>
+
+        <!-- TAB CONTENT 1: 12-MONTH BLUE & WHITE SHADED BOXES -->
+        <div id="panel-pnl">
+          <div class="pnl-grid" id="pnl-boxes-container"></div>
+          <div class="pnl-total-bar">
+            <span>RECONCILED 12-MONTH NET PROFIT (GBP/USD):</span>
+            <strong id="pnl-bar-total">+$760.00 USD</strong>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 2: ADD BENEFICIARY ACCOUNT -->
+        <div id="panel-ben" style="display:none;">
+          <div class="beneficiary-card">
+            <h3>Add Beneficiary Account</h3>
+            <p>Link a verified bank account for profit withdrawals from <strong id="ben-acct-label">RanjitXX</strong>.</p>
+            <form id="beneficiary-form">
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="ben-name">Beneficiary Name</label>
+                  <input type="text" id="ben-name" placeholder="Full legal account holder name" required />
+                </div>
+                <div class="form-field">
+                  <label for="ben-number">Account Number</label>
+                  <input type="text" id="ben-number" placeholder="e.g. 004589213301" required />
+                </div>
+                <div class="form-field">
+                  <label for="ben-bank">Bank Name</label>
+                  <input type="text" id="ben-bank" placeholder="e.g. Barclays Bank UK PLC" required />
+                </div>
+                <div class="form-field">
+                  <label for="ben-swift">SWIFT Code</label>
+                  <input type="text" id="ben-swift" placeholder="e.g. BARCGB22" required />
+                </div>
+                <div class="form-field">
+                  <label for="ben-ifsc">IFSC Code</label>
+                  <input type="text" id="ben-ifsc" placeholder="e.g. HDFC0001234" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-save-ben">SAVE BENEFICIARY ACCOUNT</button>
+              <div id="ben-success" class="ben-success"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    // Account datasets reconciling exactly to +$760.00 USD and +$950.00 USD
+    const ACCOUNT_DATA = {
+      RanjitXX: {
+        name: "RanjitXX",
+        period: "GBP/USD Trading History (by GBP) • Account Dated 21/11/2023 to 20/11/2026",
+        total: 760,
+        months: [
+          { m: "Month 01", d: "Dec 2025", val: 145 },
+          { m: "Month 02", d: "Jan 2026", val: -60 },
+          { m: "Month 03", d: "Feb 2026", val: 190 },
+          { m: "Month 04", d: "Mar 2026", val: -85 },
+          { m: "Month 05", d: "Apr 2026", val: 120 },
+          { m: "Month 06", d: "May 2026", val: 95 },
+          { m: "Month 07", d: "Jun 2026", val: -55 },
+          { m: "Month 08", d: "Jul 2026", val: 165 },
+          { m: "Month 09", d: "Aug 2026", val: -40 },
+          { m: "Month 10", d: "Sep 2026", val: 130 },
+          { m: "Month 11", d: "Oct 2026", val: -75 },
+          { m: "Month 12", d: "Nov 2026", val: 230 }
+        ]
+      },
+      RanjitCD: {
+        name: "RanjitCD",
+        period: "GBP/USD Trading History (by GBP) • Account Dated 18/04/2024 to 20/11/2026",
+        total: 950,
+        months: [
+          { m: "Month 01", d: "Dec 2025", val: 180 },
+          { m: "Month 02", d: "Jan 2026", val: -70 },
+          { m: "Month 03", d: "Feb 2026", val: 215 },
+          { m: "Month 04", d: "Mar 2026", val: -95 },
+          { m: "Month 05", d: "Apr 2026", val: 160 },
+          { m: "Month 06", d: "May 2026", val: 110 },
+          { m: "Month 07", d: "Jun 2026", val: -65 },
+          { m: "Month 08", d: "Jul 2026", val: 205 },
+          { m: "Month 09", d: "Aug 2026", val: -50 },
+          { m: "Month 10", d: "Sep 2026", val: 175 },
+          { m: "Month 11", d: "Oct 2026", val: -85 },
+          { m: "Month 12", d: "Nov 2026", val: 270 }
+        ]
+      }
+    };
+
+    const lockScreen = document.getElementById("lock-screen");
+    const portalScreen = document.getElementById("portal-screen");
+    const hubView = document.getElementById("accounts-hub-view");
+    const dashView = document.getElementById("account-dashboard-view");
+    const loginErr = document.getElementById("login-error");
+
+    const tabPnl = document.getElementById("tab-pnl");
+    const tabBen = document.getElementById("tab-ben");
+    const panelPnl = document.getElementById("panel-pnl");
+    const panelBen = document.getElementById("panel-ben");
+    const benSuccess = document.getElementById("ben-success");
+
+    // Login Handler
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const u = document.getElementById("username-input").value.trim();
+      const p = document.getElementById("password-input").value.trim();
+
+      if (u === "smith001" && p === "barbarossa001") {
+        loginErr.style.display = "none";
+        lockScreen.style.display = "none";
+        portalScreen.style.display = "flex";
+        hubView.style.display = "block";
+        dashView.style.display = "none";
+      } else {
+        loginErr.style.display = "block";
+      }
+    });
+
+    // Logout Handler
+    document.getElementById("btn-logout").addEventListener("click", function () {
+      document.getElementById("username-input").value = "";
+      document.getElementById("password-input").value = "";
+      portalScreen.style.display = "none";
+      lockScreen.style.display = "flex";
+    });
+
+    // Open Active Account Dashboard
+    document.querySelectorAll(".acct-window.active-acct").forEach(function (card) {
+      card.addEventListener("click", function () {
+        const key = this.getAttribute("data-account");
+        const data = ACCOUNT_DATA[key];
+        if (!data) return;
+
+        document.getElementById("dash-acct-name").textContent = data.name;
+        document.getElementById("dash-acct-period").textContent = data.period;
+        document.getElementById("dash-total-profit").textContent = `+$${data.total.toFixed(2)} USD`;
+        document.getElementById("pnl-bar-total").textContent = `+$${data.total.toFixed(2)} USD`;
+        document.getElementById("ben-acct-label").textContent = data.name;
+
+        const container = document.getElementById("pnl-boxes-container");
+        container.innerHTML = "";
+        data.months.forEach(function (item, idx) {
+          const isBlue = idx % 2 === 0;
+          const isPos = item.val >= 0;
+          const formatted = isPos ? `+$${item.val.toFixed(2)}` : `-$${Math.abs(item.val).toFixed(2)}`;
+          const box = document.createElement("div");
+          box.className = `month-box ${isBlue ? "blue-shade" : "white-shade"}`;
+          box.innerHTML = `
+            <div class="month-label">${item.m} &bull; ${item.d}</div>
+            <div class="month-pair">GBP / USD (by GBP)</div>
+            <div class="month-amount ${isPos ? "pos" : "neg"}">${formatted}</div>
+            <div class="month-tag">${isPos ? "PROFIT" : "LOSS"}</div>
+          `;
+          container.appendChild(box);
+        });
+
+        // Reset to P&L tab
+        tabPnl.classList.add("active");
+        tabBen.classList.remove("active");
+        panelPnl.style.display = "block";
+        panelBen.style.display = "none";
+        benSuccess.style.display = "none";
+
+        hubView.style.display = "none";
+        dashView.style.display = "block";
+      });
+    });
+
+    // Back to Hub
+    document.getElementById("btn-back-hub").addEventListener("click", function () {
+      dashView.style.display = "none";
+      hubView.style.display = "block";
+    });
+
+    // Tabs Switching
+    tabPnl.addEventListener("click", function () {
+      tabPnl.classList.add("active");
+      tabBen.classList.remove("active");
+      panelPnl.style.display = "block";
+      panelBen.style.display = "none";
+    });
+
+    tabBen.addEventListener("click", function () {
+      tabBen.classList.add("active");
+      tabPnl.classList.remove("active");
+      panelBen.style.display = "block";
+      panelPnl.style.display = "none";
+    });
+
+    // Beneficiary Form Submit
+    document.getElementById("beneficiary-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("ben-name").value.trim();
+      const bank = document.getElementById("ben-bank").value.trim();
+      const acct = document.getElementById("ben-acct-label").textContent;
+      benSuccess.textContent = `Beneficiary "${name}" (${bank}) has been saved to account ${acct}.`;
+      benSuccess.style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
